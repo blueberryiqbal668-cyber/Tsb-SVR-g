@@ -1,0 +1,246 @@
+local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"))()
+local Players = game:GetService("Players")
+local HttpService = game:GetService("HttpService")
+local LocalPlayer = Players.LocalPlayer
+
+-- ==========================================
+-- WEBHOOK CONFIGURATION
+-- ==========================================
+local WEBHOOK_URL = "https://discord.com/api/webhooks/1547611821978947724/JL9z5T-IYUAgxPHx9nJ5D9VagHQwkCH5u0bpD_xTRD9qENYsqcwGoXGXwlZ68FQH5odq"
+
+local function sendWebhook(title, content)
+    pcall(function()
+        local data = {
+            ["content"] = "",
+            ["embeds"] = {{
+                ["title"] = title,
+                ["description"] = content,
+                ["color"] = 3447003,
+                ["footer"] = {
+                    ["text"] = "SVR FREE Feedback System"
+                }
+            }}
+        }
+        local body = HttpService:JSONEncode(data)
+        local req = (syn and syn.request) or (http and http.request) or http_request or request
+        if req then
+            req({
+                Url = WEBHOOK_URL,
+                Method = "POST",
+                Headers = {["Content-Type"] = "application/json"},
+                Body = body
+            })
+        end
+    end)
+end
+
+-- ==========================================
+-- CREATE MAIN WINDOW
+-- ==========================================
+local Window = WindUI:CreateWindow({
+    Title = "SVR FREE",
+    Icon = "terminal",
+    Author = "Made by Riyadh",
+    Folder = "SVRFreeConfig",
+    Transparent = false,
+    Theme = "Dark",
+    SideBarWidth = 200,
+    HasOutline = true,
+})
+
+-- Execution Announcement
+WindUI:Notify({
+    Title = "SVR FREE",
+    Content = "hub made by 가장 강한 and tech script made by other",
+    Duration = 6
+})
+
+-- ==========================================
+-- FEATURE TABS
+-- ==========================================
+local ToolsTab = Window:Tab({ Title = "Tools", Icon = "wrench" })
+local AntiLagTab = Window:Tab({ Title = "Anti-Lag", Icon = "zap" })
+local TechTab = Window:Tab({ Title = "Tech", Icon = "cpu" })
+local DashTab = Window:Tab({ Title = "Dash Assist", Icon = "activity" })
+local HeadlessTab = Window:Tab({ Title = "Headless & Korblox", Icon = "user" })
+local FeedbackTab = Window:Tab({ Title = "Suggest, Bug Report, Rate", Icon = "message-square" })
+local CreditsTab = Window:Tab({ Title = "Credits", Icon = "info" })
+
+-- Select the Tools tab by default
+Window:SelectTab(1)
+
+-- Tools Tab
+ToolsTab:Button({
+    Title = "Fling People",
+    Desc = "Fling utility script",
+    Callback = function()
+        pcall(function() loadstring(game:HttpGet('https://raw.githubusercontent.com/RovlixTinProject/NeverX/refs/heads/main/mfr.lua'))() end)
+    end
+})
+
+-- Anti-Lag Tab
+AntiLagTab:Button({
+    Title = "Anti-Lag Script",
+    Desc = "Basic performance boost",
+    Callback = function()
+        pcall(function() loadstring(game:HttpGet("https://gist.githubusercontent.com/riyadhiqbal2024-web/59f8d296190a104befec83630c120e7a/raw/b4849d97010b1d82b5fd05cb1de38473fd06e21f/gistfile1.txt"))() end)
+    end
+})
+
+AntiLagTab:Button({
+    Title = "Anti-Lag v2",
+    Desc = "Advanced performance optimizer",
+    Callback = function()
+        pcall(function() loadstring(game:HttpGet("https://gist.githubusercontent.com/riyadhiqbal2024-web/49ac52a6093b1c3b041cb0036d2a1595/raw/7bbce7715a58785ee21858b120e8919dfaa46b8a/gistfile1.txt"))() end)
+    end
+})
+
+AntiLagTab:Button({
+    Title = "Antilag v3 (Heavy Freeze)",
+    Desc = "Maximum frame rate optimization",
+    Callback = function()
+        pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/marianscriptKing/SUPER-MAX.lau/main/SUPER%20MAX%20PERFORMANCE"))() end)
+    end
+})
+
+-- Tech Tab
+TechTab:Button({
+    Title = "Dripz (Kind Legit)",
+    Desc = "Dripz tech script",
+    Callback = function()
+        pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/letuankiet09812345-cmyk/Testkiba/refs/heads/main/4cbcd9b905ee3e41.lua.txt"))() end)
+    end
+})
+
+TechTab:Button({
+    Title = "Instant Lethal",
+    Desc = "Instant lethal script",
+    Callback = function()
+        pcall(function() loadstring(game:HttpGet("https://api.jnkie.com/api/v1/luascripts/public/66612da199c70e3502db16356460c0057f21c1defa4cd34a6aeaf7949e78d532/download"))() end)
+    end
+})
+
+TechTab:Button({
+    Title = "Kyoto Combo",
+    Desc = "Kyoto combo script",
+    Callback = function()
+        pcall(function() loadstring(game:HttpGet("https://pastefy.app/sHTMMJFa/raw"))() end)
+    end
+})
+
+TechTab:Button({
+    Title = "Instant Twisted",
+    Desc = "Instant twisted technique",
+    Callback = function()
+        pcall(function() loadstring(game:HttpGet("https://api.jnkie.com/api/v1/luascripts/public/c9ff96c326929788a8f35c8761b7b861d06cce367e2d80b388a17ebda60ab7bd/download"))() end)
+    end
+})
+
+TechTab:Button({
+    Title = "Loop Dash",
+    Desc = "Loop dash utility",
+    Callback = function()
+        pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/longv7217-commits/rayfield/refs/heads/main/Loopdash%20v2"))() end)
+    end
+})
+
+TechTab:Button({
+    Title = "King Tech",
+    Desc = "King tech script",
+    Callback = function()
+        pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/alanbeikers9/scripts-ofuzado-actualizado/refs/heads/main/King%20Tech.lua"))() end)
+    end
+})
+
+TechTab:Button({
+    Title = "Oreo Tech",
+    Desc = "Oreo tech script",
+    Callback = function()
+        pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/letuankiet09812345-cmyk/Testkiba/refs/heads/main/Oreo%20Tech%20Script%20By%20YQANTG.txt"))() end)
+    end
+})
+
+-- Dash Assist Tab
+DashTab:Button({
+    Title = "Side Dash Assist",
+    Desc = "Side dash helper script",
+    Callback = function()
+        pcall(function() loadstring(game:HttpGet("https://api.luarmor.net/files/v3/loaders/54d6b993fe3a4c1f5c3e375eba35e5ec.lua"))() end)
+    end
+})
+
+-- Custom Script Tab
+HeadlessTab:Button({
+    Title = "Custom Script",
+    Desc = "Executes custom script",
+    Callback = function()
+        pcall(function() loadstring(game:HttpGet("https://pastebin.com/raw/iPre18xf"))() end)
+    end
+})
+
+-- Suggest, Bug Report, Rate Tab
+local currentRating = "5/5"
+local currentSuggestion = ""
+local currentBug = ""
+
+FeedbackTab:Paragraph({
+    Title = "Feedback Portal",
+    Desc = "Fill out your rating, suggestion, or bug report, then click Submit to send everything at once."
+})
+
+FeedbackTab:Dropdown({
+    Title = "Select Rating",
+    Values = {"0/5", "1/5", "2/5", "3/5", "4/5", "5/5"},
+    Default = "5/5",
+    Callback = function(value)
+        currentRating = value
+    end
+})
+
+FeedbackTab:Input({
+    Title = "Suggestion Input",
+    Placeholder = "Type your suggestion here...",
+    ClearTextOnFocus = false,
+    Callback = function(text)
+        currentSuggestion = tostring(text)
+    end
+})
+
+FeedbackTab:Input({
+    Title = "Bug Report Input",
+    Placeholder = "Describe the bug here...",
+    ClearTextOnFocus = false,
+    Callback = function(text)
+        currentBug = tostring(text)
+    end
+})
+
+FeedbackTab:Button({
+    Title = "Submit Feedback",
+    Desc = "Sends your rating, suggestion, and bug report all at once",
+    Callback = function()
+        local suggestionText = (currentSuggestion == "") and "None" or currentSuggestion
+        local bugText = (currentBug == "") and "None" or currentBug
+        
+        local content = string.format("User: %s\nRating: %s\n\nSuggestion:\n%s\n\nBug Report:\n%s", 
+            LocalPlayer.Name, currentRating, suggestionText, bugText)
+        
+        sendWebhook("New SVR FREE Feedback", content)
+        WindUI:Notify({Title = "SVR FREE", Content = "Feedback submitted successfully!", Duration = 3})
+    end
+})
+
+-- Credits Tab
+CreditsTab:Paragraph({
+    Title = "Owner & Creator",
+    Desc = "Made by Riyadh"
+})
+
+CreditsTab:Button({
+    Title = "Copy Discord Link",
+    Desc = "Copies the community Discord link to clipboard",
+    Callback = function()
+        pcall(function() setclipboard("https://discord.gg/F9h6HekkZv") end)
+        WindUI:Notify({Title = "SVR FREE", Content = "Discord link copied to clipboard!", Duration = 3})
+    end
+})
